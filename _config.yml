@@ -22,3 +22,6 @@ collections:
 
 markdown: kramdown
 exclude: [README.md, Gemfile, Gemfile.lock]
+plugins:
+  - jekyll-sitemap
+url: https://sentimentum0.github.io
