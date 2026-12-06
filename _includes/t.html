@@ -1,0 +1,2 @@
+{%- comment -%}日英の切り替え用。include.ja と include.en を受け取る{%- endcomment -%}
+{%- if include.en and include.en != "" -%}<span class="ja">{{ include.ja }}</span><span class="en">{{ include.en }}</span>{%- else -%}{{ include.ja }}{%- endif -%}

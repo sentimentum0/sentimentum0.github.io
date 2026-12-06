@@ -1,0 +1,2 @@
+{%- comment -%}画像パス：http から始まればそのまま、assets/… なら階層に合わせて補う{%- endcomment -%}
+{%- include root.html -%}{%- if include.src contains '://' -%}{{ include.src }}{%- else -%}{{ root }}{{ include.src }}{%- endif -%}

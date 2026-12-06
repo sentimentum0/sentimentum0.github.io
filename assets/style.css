@@ -1,0 +1,92 @@
+/*
+  VOICE  : 夜の静けさと、ひらめきの光。落ち着いた作品棚。
+  IDEA   : 作品を星としてつないだ星図（Trail of Light のモチーフ）
+  PICTURE: リリース順に作品の星を線で結んだ SVG
+  COLOUR : 深い夜の藍 + 作品ごとのテーマ色（--c）+ 白い光
+  TYPE   : Zen Kaku Gothic New（本文・見出し）+ Outfit（ロゴ・英字の短い見出し）
+*/
+:root{color-scheme:dark;--bg:#0c0f1d;--bg2:#141a30;--ink:#eef0f8;--mute:#9aa2c0;--line:#2a3254;--c:#8fa3ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+/* 言語切り替え */
+[data-lang=ja] .en,[data-lang=en] .ja{display:none!important}
+
+.top{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);background:rgba(12,15,29,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font:700 20px/1 Outfit,sans-serif;letter-spacing:.04em;text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.top nav a{text-decoration:none;color:var(--mute);padding:10px 2px}
+.top nav a:hover{color:var(--ink)}
+.lang{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.lang:hover,.lang:focus-visible{border-color:var(--mute)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 24px}
+
+/* トップ */
+.hero{padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(16px,3vw,32px);max-width:1240px;margin:0 auto;display:grid;gap:24px;
+  background:radial-gradient(60% 80% at 80% 0%,#1d2550 0%,transparent 70%)}
+.hero h1{font:700 clamp(40px,7vw,76px)/1.05 Outfit,sans-serif;letter-spacing:.03em;margin:0}
+.lead{font-size:clamp(18px,2.2vw,24px);font-weight:700;margin:12px 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0}
+.sky{width:100%;height:auto;overflow:visible}
+.sky .path{stroke:#ffffff55;stroke-width:1.5;stroke-dasharray:4 6}
+.sky text{fill:var(--ink);font:700 15px Outfit,"Zen Kaku Gothic New",sans-serif}
+.sky text.yr{fill:var(--mute);font-weight:500;font-size:12px}
+.sky .star circle:nth-child(2){transition:r .2s}
+.sky .star:hover circle:nth-child(2),.sky .star:focus-visible circle:nth-child(2){r:13}
+@media (prefers-reduced-motion:no-preference){.sky .path{animation:dash 30s linear infinite}@keyframes dash{to{stroke-dashoffset:-200}}}
+
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
+.card a{display:flex;flex-direction:column;height:100%;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s}
+.card a:hover,.card a:focus-visible{border-color:var(--c);transform:translateY(-3px)}
+.cover{position:relative;aspect-ratio:460/215;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(90% 120% at 30% 20%,color-mix(in srgb,var(--c) 70%,#fff 10%),color-mix(in srgb,var(--c) 30%,#05060d) 70%)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-title{font:700 clamp(22px,3vw,30px)/1.1 Outfit,"Zen Kaku Gothic New",sans-serif;color:#fff;text-shadow:0 2px 16px #0008;padding:0 16px;text-align:center}
+.card-body{padding:16px 18px 20px}
+.meta{margin:0;color:var(--mute);font-size:14px}
+.card h3{font-size:19px;line-height:1.4;margin:4px 0 6px}
+.catch{margin:0;color:#d4d8ea}
+.about p{max-width:42em;margin:0}
+
+/* 作品ページ */
+.game-hero{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.cover.big{border-radius:14px;box-shadow:0 0 0 1px var(--line),0 20px 60px -20px var(--c)}
+.game-head h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:6px 0 12px;text-wrap:balance}
+.game-head .catch{font-size:17px}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:700}
+.btn:hover{border-color:var(--c)}
+.btn.primary{background:var(--c);border-color:var(--c);color:#0c0f1d}
+.game-main{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.facts{margin:0;display:grid;gap:14px;border-top:3px solid var(--c);padding-top:16px}
+.facts dt{color:var(--mute);font-size:13px}
+.facts dd{margin:0;font-weight:700}
+.prose{max-width:42em}
+.prose h2{font-size:20px;margin:32px 0 8px;color:var(--c)}
+.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 1em}
+.prose ul{padding-left:1.2em}
+.prose li{margin:.3em 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;padding-top:0}
+.shots img{border-radius:10px;border:1px solid var(--line)}
+.shots:empty{display:none}
+.pager{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;border-top:1px solid var(--line);font-size:15px}
+.pager a{color:var(--mute);text-decoration:none;padding:10px 0}
+.pager a:hover{color:var(--ink)}
+.pager a:last-child{text-align:right}
+
+.foot{border-top:1px solid var(--line);padding:32px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px}
+.foot .links{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;margin-bottom:8px}
+.foot a{padding:8px 0}
+
+@media (max-width:760px){
+  .game-hero,.game-main{grid-template-columns:1fr}
+  .pager{grid-template-columns:1fr 1fr}.pager a:nth-child(2){display:none}
+  .sky text{display:none}.sky .star circle:nth-child(2){r:14}
+}

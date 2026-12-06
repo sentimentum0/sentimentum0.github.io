@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{%- include root.html -%}
+{%- assign games = site.games | sort: "release" -%}
+{%- assign newest = games | reverse -%}
+{%- assign n = games.size -%}
+{%- assign n1 = n | minus: 1 -%}
+{%- if n1 < 1 -%}{%- assign n1 = 1 -%}{%- endif -%}
+{%- assign step = 880.0 | divided_by: n1 -%}
+{%- assign ys = "150,70,120,40,100,55,135,80" | split: "," -%}
+<section class="hero">
+  <div class="hero-text">
+    <h1>{{ site.title }}</h1>
+    <p class="lead">{% include t.html ja="心が動く物語と、ひらめきの謎を。" en="Stories that move you, puzzles that spark." %}</p>
+    <p class="sub">{% include t.html ja="脱出ゲーム・パズル・リズムゲーム・謎解きアドベンチャー" en="Escape rooms, puzzles, rhythm games and mystery adventures" %}</p>
+  </div>
+  <svg class="sky" viewBox="0 0 960 200" role="img" aria-label="{{ n }} games">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <polyline class="path" fill="none" points="{% for g in games %}{% assign i = forloop.index0 %}{% assign m = i | modulo: ys.size %}{{ step | times: i | plus: 40 | round: 1 }},{{ ys[m] }} {% endfor %}"/>
+    {%- for g in games -%}
+    {%- assign i = forloop.index0 -%}{%- assign m = i | modulo: ys.size -%}
+    {%- assign x = step | times: i | plus: 40 | round: 1 -%}{%- assign y = ys[m] | plus: 0 -%}
+    <a href="{{ root }}games/{{ g.url | split: '/' | last }}" class="star" style="--c:{{ g.color }}">
+      <circle cx="{{ x }}" cy="{{ y }}" r="26" fill="url(#glow)" opacity=".35"/>
+      <circle cx="{{ x }}" cy="{{ y }}" r="9" fill="{{ g.color }}"/>
+      <circle cx="{{ x }}" cy="{{ y }}" r="3.5" fill="#fff"/>
+      <text x="{{ x }}" y="{% if y > 100 %}{{ y | minus: 24 }}{% else %}{{ y | plus: 34 }}{% endif %}" text-anchor="middle">{{ g.short }}</text>
+      <text class="yr" x="{{ x }}" y="{% if y > 100 %}{{ y | minus: 42 }}{% else %}{{ y | plus: 50 }}{% endif %}" text-anchor="middle">{{ g.release | slice: 0, 4 }}</text>
+    </a>
+    {%- endfor -%}
+  </svg>
+</section>
+
+<section class="band" id="games">
+  <h2>{% include t.html ja="作品" en="Games" %}</h2>
+  <ul class="grid">
+  {%- for g in newest -%}
+    <li class="card" style="--c:{{ g.color }}">
+      <a href="{{ root }}games/{{ g.url | split: '/' | last }}">
+        <div class="cover"><span class="cover-title">{{ g.short }}</span>{% if g.image %}<img src="{% include img.html src=g.image %}" alt="" loading="lazy" onerror="this.remove()">{% endif %}</div>
+        <div class="card-body">
+          <p class="meta">{% include t.html ja=g.release_label en=g.release_label_en %} · {% include t.html ja=g.genre en=g.genre_en %}</p>
+          <h3>{% include t.html ja=g.title en=g.title_en %}</h3>
+          <p class="catch">{% include t.html ja=g.catch en=g.catch_en %}</p>
+        </div>
+      </a>
+    </li>
+  {%- endfor -%}
+  </ul>
+</section>
+
+<section class="band about" id="about">
+  <h2>{% include t.html ja="プロフィール" en="About" %}</h2>
+  <p>{% include t.html ja=site.profile.ja en=site.profile.en %}</p>
+</section>

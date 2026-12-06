@@ -1,0 +1,3 @@
+{%- assign _parts = page.url | split: '/' -%}
+{%- assign _depth = _parts.size | minus: 2 -%}
+{%- capture root -%}{%- if _depth > 0 -%}{%- for i in (1.._depth) -%}../{%- endfor -%}{%- else -%}./{%- endif -%}{%- endcapture -%}
