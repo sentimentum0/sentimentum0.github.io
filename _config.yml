@@ -3,6 +3,9 @@ title: Senti Lumen
 description: 心が動く物語をつくる、インディーゲーム制作 SENTIMENTUM（センチメンタム）の作品サイト
 description_en: Games by SENTIMENTUM, an indie developer crafting stories that move you.
 
+# Google Search Console の本人確認コード（HTML タグ方式の content="…" の中身）
+google_site_verification: "Zz7d2QYHcSqFbY3HQd95u_6htYcZpfE4py53jTJKR1Y"
+
 # 作者・外部リンク（フッターと「について」に出ます）
 profile:
   ja: SENTIMENTUM（センチメンタム）は、ひとりでゲームを作っている個人制作のレーベルです。企画・デザイン・プログラム・サウンドまでを手がけ、遊び終えたあとも心に残る、感情を動かす物語を届けることを目標にしています。脱出ゲームやパズルで磨いてきた「わかった！」の手ざわりを、物語の感動へとつなげていきます。
@@ -22,6 +25,9 @@ collections:
 
 markdown: kramdown
 exclude: [README.md, Gemfile, Gemfile.lock]
+
 plugins:
   - jekyll-sitemap
+
+# サイトの公開URL（サイトマップに使われます）
 url: https://sentimentum0.github.io

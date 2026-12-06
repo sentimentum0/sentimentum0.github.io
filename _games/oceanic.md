@@ -15,6 +15,7 @@ playtime_en: About 1 hour
 languages: 日本語・英語
 languages_en: Japanese, English
 color: "#1fa6d1"
+image_fit: contain   # 画像全体を表示（切れないように）
 image: https://os-worker.unityroom.com/unityroom_production/icon/60527/icon_20260626_235950.png?h=1782485990
 catch: 脱出ゲーム第二弾。ENIGMA よりたっぷり遊べる、海をテーマにした謎解き。
 catch_en: The second escape game, a longer ocean-themed puzzle adventure.

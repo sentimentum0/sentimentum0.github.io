@@ -13,6 +13,7 @@ platform_en: Web browser (unityroom), mobile friendly
 playtime: 2時間以上
 playtime_en: 2+ hours
 color: "#f2c443"
+image_fit: contain   # 画像全体を表示（切れないように）
 image: https://os-worker.unityroom.com/unityroom_production/icon/86859/icon_20240501_155151.jpg?h=1714546311
 catch: 線の上を進んで、星を決められた色の順につなぐ。完全オリジナルのパズル。
 catch_en: Travel along the lines and connect the stars in the right color order. A completely original puzzle.

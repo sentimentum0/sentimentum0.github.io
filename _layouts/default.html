@@ -3,7 +3,7 @@
 <html lang="ja" data-lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="google-site-verification" content="Zz7d2QYHcSqFbY3HQd95u_6htYcZpfE4py53jTJKR1Y">
+{% if site.google_site_verification and site.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page.catch | default: site.description | strip_html | escape }}">

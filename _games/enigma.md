@@ -13,6 +13,7 @@ platform_en: Web browser (unityroom)
 playtime: 約30分
 playtime_en: About 30 min
 color: "#8b6cff"
+image_fit: contain   # 画像全体を表示（切れないように）
 image: https://os-worker.unityroom.com/unityroom_production/icon/46699/icon_20230521_094918.jpg?h=1684630158
 catch: 最初の脱出ゲーム。部屋に散らばった手がかりを集めて、扉の向こうへ。
 catch_en: The first escape game. Gather the clues scattered around the room and find your way out.

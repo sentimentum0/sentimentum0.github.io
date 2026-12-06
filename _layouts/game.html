@@ -7,7 +7,7 @@ layout: default
 {%- assign prev_i = idx | minus: 1 -%}{%- assign next_i = idx | plus: 1 -%}
 <article class="game" style="--c:{{ page.color }}">
   <section class="game-hero">
-    <div class="cover big"><span class="cover-title">{{ page.short }}</span>{% if page.image %}<img src="{% include img.html src=page.image %}" alt="{{ page.title }}" onerror="this.remove()">{% endif %}</div>
+    <div class="cover big{% if page.image_fit == 'contain' %} contain{% endif %}"><span class="cover-title">{{ page.short }}</span>{% if page.image %}{% if page.image_fit == 'contain' %}<img class="blur" src="{% include img.html src=page.image %}" alt="" onerror="this.remove()">{% endif %}<img class="main" src="{% include img.html src=page.image %}" alt="{{ page.title }}" onerror="this.remove()">{% endif %}</div>
     <div class="game-head">
       <p class="meta">{% include t.html ja=page.genre en=page.genre_en %}</p>
       <h1>{% include t.html ja=page.title en=page.title_en %}</h1>
