@@ -7,7 +7,7 @@ layout: default
 {%- assign prev_i = idx | minus: 1 -%}{%- assign next_i = idx | plus: 1 -%}
 <article class="game" style="--c:{{ page.color }}">
   <section class="game-hero">
-    <div class="cover big{% if page.image_fit == 'contain' %} contain{% endif %}"><span class="cover-title">{{ page.short }}</span>{% if page.image %}{% if page.image_fit == 'contain' %}<img class="blur" src="{% include img.html src=page.image %}" alt="" onerror="this.remove()">{% endif %}<img class="main" src="{% include img.html src=page.image %}" alt="{{ page.title }}" onerror="this.remove()">{% endif %}</div>
+    {% include cover.html game=page big=true alt=page.title %}
     <div class="game-head">
       <p class="meta">{% include t.html ja=page.genre en=page.genre_en %}</p>
       <h1>{% include title.html ja=page.title en=page.title_en %}</h1>
@@ -35,7 +35,12 @@ layout: default
 
   {%- if page.screenshots -%}
   <section class="band shots">
-    {%- for s in page.screenshots -%}<img src="{% include img.html src=s %}" alt="" loading="lazy" onerror="this.remove()">{%- endfor -%}
+    {%- if page.screenshots_en -%}
+      {%- for s in page.screenshots -%}<img class="ja" src="{% include img.html src=s %}" alt="" loading="lazy" onerror="this.remove()">{%- endfor -%}
+      {%- for s in page.screenshots_en -%}<img class="en" src="{% include img.html src=s %}" alt="" loading="lazy" onerror="this.remove()">{%- endfor -%}
+    {%- else -%}
+      {%- for s in page.screenshots -%}<img src="{% include img.html src=s %}" alt="" loading="lazy" onerror="this.remove()">{%- endfor -%}
+    {%- endif -%}
   </section>
   {%- endif -%}
 

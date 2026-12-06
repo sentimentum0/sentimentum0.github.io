@@ -13,8 +13,11 @@ platform_en: Steam (Windows)
 languages: 日本語・英語
 languages_en: Japanese, English
 color: "#3ad1ff"
-image: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4480210/d15f51d5d3aa18db8808c394b611b248558edc5f/header.jpg?t=1776073312
+image: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4480210/7cf24efdca2a011e7d9a07113f210e1aa836a302/header_japanese.jpg?t=1776073312
+image_en: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4480210/d15f51d5d3aa18db8808c394b611b248558edc5f/header.jpg?t=1776073312
 screenshots:
+  - https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4480210/b912b5899b19e9e78b5273c82b8bdc70930118bb/ss_b912b5899b19e9e78b5273c82b8bdc70930118bb.1920x1080.jpg?t=1776073312
+screenshots_en:
   - https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4480210/b1b10845fa8d19483d78de3b076a2678a69f0096/ss_b1b10845fa8d19483d78de3b076a2678a69f0096.1920x1080.jpg?t=1776073312
 catch: パズルを解いて、ウイルスを消去し、システムを救え。電脳空間が舞台のステージクリア型パズル。
 catch_en: Solve puzzles. Eliminate viruses. Save the system. A stage-based puzzle game set in cyberspace.

@@ -13,8 +13,11 @@ platform_en: Steam (Windows)
 languages: 日本語・英語
 languages_en: Japanese, English
 color: "#ff6fae"
-image: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3463900/ca1da5f04725983b81e291beccc8315908405d14/header.jpg?t=1782313911
+image: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3463900/f669197e376e48b89274800b5b50231005b8505c/header_japanese.jpg?t=1782313911
+image_en: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3463900/ca1da5f04725983b81e291beccc8315908405d14/header.jpg?t=1782313911
 screenshots:
+  - https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3463900/daf211935c3a3cd5edaef3e3b5f24fa4090db592/ss_daf211935c3a3cd5edaef3e3b5f24fa4090db592.1920x1080.jpg?t=1782313911
+screenshots_en:
   - https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3463900/3c96670d655090117295dcf3aa5167dfb466daaf/ss_3c96670d655090117295dcf3aa5167dfb466daaf.1920x1080.jpg?t=1782313911
 catch: 6人の少女が、音楽で世界を救う。光を取り戻すカジュアルリズムゲーム。
 catch_en: Six girls save the world through music. A casual rhythm game about bringing back the light.

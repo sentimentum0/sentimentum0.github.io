@@ -1,0 +1,18 @@
+{%- comment -%}作品の表紙。image（日本語表示）と image_en（英語表示）を言語で切り替える。image_en が無ければ両方で image を使う{%- endcomment -%}
+{%- assign _g = include.game -%}
+{%- assign _contain = false -%}{%- if _g.image_fit == 'contain' -%}{%- assign _contain = true -%}{%- endif -%}
+<div class="cover{% if include.big %} big{% endif %}{% if _contain %} contain{% endif %}"><span class="cover-title">{{ _g.short }}</span>
+{%- if _g.image -%}
+  {%- if _g.image_en and _g.image_en != "" -%}
+    {%- assign _langs = "ja,en" | split: "," -%}
+  {%- else -%}
+    {%- assign _langs = "all" | split: "," -%}
+  {%- endif -%}
+  {%- for l in _langs -%}
+    {%- if l == "en" -%}{%- assign _src = _g.image_en -%}{%- else -%}{%- assign _src = _g.image -%}{%- endif -%}
+    {%- capture _cls -%}{% if l != "all" %} {{ l }}{% endif %}{%- endcapture -%}
+    {%- if _contain -%}<img class="blur{{ _cls }}" src="{% include img.html src=_src %}" alt="" loading="lazy" onerror="this.remove()">{%- endif -%}
+    <img class="main{{ _cls }}" src="{% include img.html src=_src %}" alt="{{ include.alt }}" loading="lazy" onerror="this.remove()">
+  {%- endfor -%}
+{%- endif -%}
+</div>
