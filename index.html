@@ -12,6 +12,7 @@ layout: default
 <section class="hero">
   <div class="hero-text">
     <h1>{{ site.title }}</h1>
+    {% if site.title_kana %}<p class="kana">{{ site.title_kana }}</p>{% endif %}
     <p class="lead">{% include t.html ja="心が動く物語と、ひらめきの謎を。" en="Stories that move you, puzzles that spark." %}</p>
     <p class="sub">{% include t.html ja="脱出ゲーム・パズル・リズムゲーム・謎解きアドベンチャー" en="Escape rooms, puzzles, rhythm games and mystery adventures" %}</p>
   </div>
@@ -54,5 +55,6 @@ layout: default
 
 <section class="band about" id="about">
   <h2>{% include t.html ja="プロフィール" en="About" %}</h2>
+  {% if site.author.name %}<p class="author">{{ site.author.name }}{% if site.author.kana %}<span class="ja">（{{ site.author.kana }}）</span>{% endif %}</p>{% endif %}
   <p>{% include t.html ja=site.profile.ja en=site.profile.en %}</p>
 </section>

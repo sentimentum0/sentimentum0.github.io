@@ -10,6 +10,7 @@
 <meta property="og:title" content="{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}">
 <meta property="og:description" content="{{ page.catch | default: site.description | strip_html | escape }}">
 {% if page.image %}<meta property="og:image" content="{{ page.image }}">{% endif %}
+{% if site.author.name %}<meta name="author" content="{{ site.author.name }}">{% endif %}
 <meta name="twitter:card" content="summary_large_image">
 <script>
   /* 表示言語：保存済みの選択 → ブラウザの言語 の順で決める */

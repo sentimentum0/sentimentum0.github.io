@@ -5,7 +5,7 @@ GitHub Pages でそのまま公開できる静的サイトです（GitHub が自
 ## フォルダ構成
 
 ```
-_config.yml          サイト名・プロフィール文・フッターのリンク
+_config.yml          サイト名（title・title_kana）・作者名（author）・プロフィール文・フッターのリンク
 _games/              作品データ（1ファイル＝1作品）
   enigma.md
   oceanic.md
@@ -99,7 +99,7 @@ index.html           トップページ（作品一覧）
 
 - **ゲームを追加**：リポジトリで `_games` フォルダを開く →「Add file」→「Create new file」→ ファイル名に `新しい作品名.md`（半角英数字とハイフン）を入れ、既存の作品ファイルの中身をコピーして書き換え →「Commit changes」。
 - **文章を直す**：直したいファイルを開き、右上の鉛筆アイコン（Edit）で編集 →「Commit changes」。
-- **サイト名・自己紹介**：`_config.yml` の `title` と `profile` を編集。
+- **サイト名・作者名・自己紹介**：`_config.yml` の `title`・`title_kana`・`author`・`profile` を編集。
 - 保存のたびに自動で再公開されます（数分かかります）。
 
 ### うまくいかないとき
