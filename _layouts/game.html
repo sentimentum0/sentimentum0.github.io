@@ -10,7 +10,7 @@ layout: default
     <div class="cover big{% if page.image_fit == 'contain' %} contain{% endif %}"><span class="cover-title">{{ page.short }}</span>{% if page.image %}{% if page.image_fit == 'contain' %}<img class="blur" src="{% include img.html src=page.image %}" alt="" onerror="this.remove()">{% endif %}<img class="main" src="{% include img.html src=page.image %}" alt="{{ page.title }}" onerror="this.remove()">{% endif %}</div>
     <div class="game-head">
       <p class="meta">{% include t.html ja=page.genre en=page.genre_en %}</p>
-      <h1>{% include t.html ja=page.title en=page.title_en %}</h1>
+      <h1>{% include title.html ja=page.title en=page.title_en %}</h1>
       <p class="catch">{% include t.html ja=page.catch en=page.catch_en %}</p>
       <div class="buttons">
         {%- for l in page.links -%}

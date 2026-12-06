@@ -11,6 +11,7 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;display:block}
+.nb{display:inline-block}  /* タイトルのかたまり：途中で改行しない */
 
 /* 言語切り替え */
 [data-lang=ja] .en,[data-lang=en] .ja{display:none!important}

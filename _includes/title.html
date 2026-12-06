@@ -1,0 +1,2 @@
+{%- capture _ja -%}{% include nb.html text=include.ja %}{%- endcapture -%}
+{%- if include.en and include.en != "" -%}{%- capture _en -%}{% include nb.html text=include.en %}{%- endcapture -%}<span class="ja">{{ _ja }}</span><span class="en">{{ _en }}</span>{%- else -%}{{ _ja }}{%- endif -%}

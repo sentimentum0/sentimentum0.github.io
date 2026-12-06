@@ -43,7 +43,7 @@ layout: default
         <div class="cover{% if g.image_fit == 'contain' %} contain{% endif %}"><span class="cover-title">{{ g.short }}</span>{% if g.image %}{% if g.image_fit == 'contain' %}<img class="blur" src="{% include img.html src=g.image %}" alt="" loading="lazy" onerror="this.remove()">{% endif %}<img class="main" src="{% include img.html src=g.image %}" alt="" loading="lazy" onerror="this.remove()">{% endif %}</div>
         <div class="card-body">
           <p class="meta">{% include t.html ja=g.release_label en=g.release_label_en %} · {% include t.html ja=g.genre en=g.genre_en %}</p>
-          <h3>{% include t.html ja=g.title en=g.title_en %}</h3>
+          <h3>{% include title.html ja=g.title en=g.title_en %}</h3>
           <p class="catch">{% include t.html ja=g.catch en=g.catch_en %}</p>
         </div>
       </a>

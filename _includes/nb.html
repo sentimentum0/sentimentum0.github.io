@@ -1,0 +1,6 @@
+{%- comment -%}タイトルを「単語のかたまり」ごとに分け、かたまりの途中で改行されないようにする。
+区切り：半角スペース、「：」の直後。「 - 」は後ろの語と、数字は前の語とくっつける（例：CASE 01）。{%- endcomment -%}
+{%- assign _t = include.text | escape | replace: " - ", " -&nbsp;" -%}
+{%- for d in (0..9) -%}{%- assign _from = " " | append: d -%}{%- assign _to = "&nbsp;" | append: d -%}{%- assign _t = _t | replace: _from, _to -%}{%- endfor -%}
+{%- assign _p = _t | replace: "：", "：|" | replace: " ", "| |" | split: "|" -%}
+{%- for x in _p -%}{%- if x == " " -%}{{ " " }}{%- else -%}<span class="nb">{{ x }}</span>{%- endif -%}{%- endfor -%}
