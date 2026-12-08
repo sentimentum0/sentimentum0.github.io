@@ -6,16 +6,16 @@ title_kana: センティ・ルーメン
 author:
   name: Lumen
   kana: ルーメン
-description: 心が動く物語をつくる、インディーゲーム制作 SENTIMENTUM（センチメンタム）の作品サイト
-description_en: Games by SENTIMENTUM, an indie developer crafting stories that move you.
+description: 心が動く物語をつくるインディーゲームと、創作を助けるソフトウェア。SENTIMENTUM（センチメンタム）の作品サイト
+description_en: Games and creative tools by SENTIMENTUM, an indie developer crafting stories that move you.
 
 # Google Search Console の本人確認コード（HTML タグ方式の content="…" の中身）
 google_site_verification: "Zz7d2QYHcSqFbY3HQd95u_6htYcZpfE4py53jTJKR1Y"
 
 # 作者・外部リンク（フッターと「について」に出ます）
 profile:
-  ja: SENTIMENTUM（センチメンタム）の名義で、ひとりでゲームを作っています。企画・デザイン・プログラムを手がけ、遊び終えたあとも心に残る、感情を動かす物語を届けることを目標にしています。脱出ゲームやパズルで磨いてきた「わかった！」の手ざわりを、物語の感動へとつなげていきます。
-  en: A solo game developer releasing games under the name SENTIMENTUM, handling planning, design and programming. The goal is to tell emotional stories that stay with you long after the game ends, carrying the "I've got it!" moments of escape rooms and puzzles into stories that move the heart.
+  ja: SENTIMENTUM（センチメンタム）の名義で、ひとりでゲームとソフトウェアを作っています。企画・デザイン・プログラムを手がけ、遊び終えたあとも心に残る、感情を動かす物語を届けることを目標にしています。脱出ゲームやパズルで磨いてきた「わかった！」の手ざわりを、物語の感動へとつなげていきます。また、ゲームや物語づくりに役立つ、作り手のためのソフトウェアも開発しています。
+  en: A solo developer releasing games and software under the name SENTIMENTUM, handling planning, design and programming. The goal is to tell emotional stories that stay with you long after the game ends, carrying the "I've got it!" moments of escape rooms and puzzles into stories that move the heart. I also develop software tools that help creators make games and stories.
 links:
   - label: unityroom
     url: https://unityroom.com/users/ovmzgp967l3jc0fxtbnr
@@ -24,10 +24,14 @@ links:
     url: https://store.steampowered.com/curator/46058736
 
 # ===== 作品（_games フォルダの .md ファイル1つ＝1作品）=====
+# ===== ソフトウェア（_software フォルダの .md ファイル1つ＝1本）=====
 collections:
   games:
     output: true
     permalink: /games/:name.html
+  software:
+    output: true
+    permalink: /software/:name.html
 
 markdown: kramdown
 exclude: [README.md, Gemfile, Gemfile.lock]

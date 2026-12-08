@@ -60,6 +60,13 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 24px}
 .card h3{font-size:19px;line-height:1.4;margin:4px 0 6px}
 .catch{margin:0;color:#d4d8ea}
 .about p{max-width:42em;margin:0}
+/* ソフトウェア：横長の大きいカード（画像＋説明を横並び） */
+.grid.wide{grid-template-columns:1fr}
+.grid.wide .card a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+.grid.wide .card-body{padding:24px clamp(18px,3vw,40px)}
+.grid.wide .card h3{font-size:clamp(22px,2.6vw,30px);margin:6px 0 10px}
+.tags{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--ink)}
 
 /* 作品ページ */
 .game-hero{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
@@ -70,6 +77,8 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 24px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:700}
 .btn:hover{border-color:var(--c)}
 .btn.primary{background:var(--c);border-color:var(--c);color:#0c0f1d}
+.btn.soon{cursor:default;opacity:.85}
+.btn.soon:hover{border-color:var(--c)}
 .game-main{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .facts{margin:0;display:grid;gap:14px;border-top:3px solid var(--c);padding-top:16px}
 .facts dt{color:var(--mute);font-size:13px}
@@ -83,6 +92,8 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 24px}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;padding-top:0}
 .shots img{border-radius:10px;border:1px solid var(--line)}
 .shots:empty{display:none}
+.shots.cols2{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.shots.cols2 img:first-child{grid-column:1/-1}
 .pager{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;border-top:1px solid var(--line);font-size:15px}
 .pager a{color:var(--mute);text-decoration:none;padding:10px 0}
 .pager a:hover{color:var(--ink)}
@@ -94,6 +105,7 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 24px}
 
 @media (max-width:760px){
   .game-hero,.game-main{grid-template-columns:1fr}
+  .grid.wide .card a{grid-template-columns:1fr}
   .pager{grid-template-columns:1fr 1fr}.pager a:nth-child(2){display:none}
   .sky text{display:none}.sky .star circle:nth-child(2){r:14}
 }

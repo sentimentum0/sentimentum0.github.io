@@ -14,7 +14,7 @@ layout: default
     <h1>{{ site.title }}</h1>
     {% if site.title_kana %}<p class="kana">{{ site.title_kana }}</p>{% endif %}
     <p class="lead">{% include t.html ja="心が動く物語と、ひらめきの謎を。" en="Stories that move you, puzzles that spark." %}</p>
-    <p class="sub">{% include t.html ja="脱出ゲーム・パズル・リズムゲーム・謎解きアドベンチャー" en="Escape rooms, puzzles, rhythm games and mystery adventures" %}</p>
+    <p class="sub">{% include t.html ja="脱出ゲーム・パズル・リズムゲーム・謎解きアドベンチャー、そして創作のためのソフトウェア" en="Escape rooms, puzzles, rhythm games, mystery adventures, and software for creators" %}</p>
   </div>
   <svg class="sky" viewBox="0 0 960 200" role="img" aria-label="{{ n }} games">
     <defs>
@@ -36,7 +36,7 @@ layout: default
 </section>
 
 <section class="band" id="games">
-  <h2>{% include t.html ja="作品" en="Games" %}</h2>
+  <h2>{% include t.html ja="ゲーム" en="Games" %}</h2>
   <ul class="grid">
   {%- for g in newest -%}
     <li class="card" style="--c:{{ g.color }}">
@@ -52,6 +52,28 @@ layout: default
   {%- endfor -%}
   </ul>
 </section>
+
+{%- assign soft = site.software | sort: "release" | reverse -%}
+{%- if soft.size > 0 -%}
+<section class="band" id="software">
+  <h2>{% include t.html ja="ソフトウェア" en="Software" %}</h2>
+  <ul class="grid wide">
+  {%- for g in soft -%}
+    <li class="card" style="--c:{{ g.color }}">
+      <a href="{{ root }}software/{{ g.url | split: '/' | last }}">
+        {% include cover.html game=g %}
+        <div class="card-body">
+          <p class="meta">{% include t.html ja=g.release_label en=g.release_label_en %} · {% include t.html ja=g.genre en=g.genre_en %}</p>
+          <h3>{% include title.html ja=g.title en=g.title_en %}</h3>
+          <p class="catch">{% include t.html ja=g.catch en=g.catch_en %}</p>
+          {%- if g.tags -%}<ul class="tags">{%- for t in g.tags -%}<li>{% include t.html ja=t.ja en=t.en %}</li>{%- endfor -%}</ul>{%- endif -%}
+        </div>
+      </a>
+    </li>
+  {%- endfor -%}
+  </ul>
+</section>
+{%- endif -%}
 
 <section class="band about" id="about">
   <h2>{% include t.html ja="プロフィール" en="About" %}</h2>

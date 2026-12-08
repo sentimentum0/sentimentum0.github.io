@@ -6,15 +6,17 @@ GitHub Pages でそのまま公開できる静的サイトです（GitHub が自
 
 ```
 _config.yml          サイト名（title・title_kana）・作者名（author）・プロフィール文・フッターのリンク
-_games/              作品データ（1ファイル＝1作品）
+_games/              ゲームのデータ（1ファイル＝1作品）
   enigma.md
   oceanic.md
   ...
-_layouts/            ページの見た目（default.html＝共通枠、game.html＝作品ページ）
+_software/           ソフトウェアのデータ（1ファイル＝1本）
+  kakumo-scene.md
+_layouts/            ページの見た目（default.html＝共通枠、game.html＝作品ページ。ゲームとソフトの両方で使用）
 _includes/           部品
 assets/style.css     デザイン
 assets/site.js       日本語／英語の切り替え
-assets/images/       画像を自前で置きたいときの置き場所
+assets/images/       画像の置き場所（kakumo-scene/ に KAKUMO Scene の画像）
 index.html           トップページ（作品一覧）
 ```
 
@@ -25,6 +27,10 @@ index.html           トップページ（作品一覧）
 3. 数分でトップの一覧・星図・作品ページ・前後の作品リンクにすべて反映されます。
 
 並び順は `release` の日付で決まります（新しいものが一覧の先頭、星図の右端）。発売予定で日が未定なら `"2027-03"` のように月までで構いません。
+
+## ソフトウェアを1本追加する
+
+ゲームと同じ手順で、`_software/` にファイルを置きます（例：`_software/kakumo-cutout.md` → `/software/kakumo-cutout.html`）。`kakumo-scene.md` をコピーして書き換えるのが簡単です。トップの「ソフトウェア」欄に横長の大きなカードで並びます（星図はゲームだけ）。
 
 ### 作品ファイルの項目
 
@@ -42,7 +48,10 @@ index.html           トップページ（作品一覧）
 | `image_fit` | `contain` にすると画像を切らずに全体を表示（縦横比が横長でない画像向け）。省略時は枠いっぱいに拡大 |
 | `screenshots` / `screenshots_en` | スクリーンショットの一覧（日本語／英語。省略可） |
 | `catch` / `catch_en` | ひとこと紹介 |
-| `links` | ボタン。1つ目が強調表示されます |
+| `links` | ボタン。1つ目が強調表示されます。`url: ""`（空）にすると押せないボタン（「近日発売」など）になります |
+| `requirements` / `price`（各 `_en` も） | 動作環境・価格。主にソフト用。省略すると表示されません |
+| `tags` | トップのカードに出す小さなラベル（`ja` と `en` の組）。省略可 |
+| `screenshot_cols` | `2` にするとスクリーンショットを2列で大きく表示（1枚目は横幅いっぱい） |
 | `body_en` | 英語の本文 |
 | `---` より下 | 日本語の本文（Markdown） |
 
@@ -98,6 +107,7 @@ index.html           トップページ（作品一覧）
 
 ### 5. 公開後の更新
 
+- **KAKUMO Scene の発売後**：`_software/kakumo-scene.md` の `release`・`release_label`（`_en`）を発売日に、`links` の `label` を「DLsite で購入する」、`url` を DLsite の作品ページの URL に書き換える。
 - **ゲームを追加**：リポジトリで `_games` フォルダを開く →「Add file」→「Create new file」→ ファイル名に `新しい作品名.md`（半角英数字とハイフン）を入れ、既存の作品ファイルの中身をコピーして書き換え →「Commit changes」。
 - **文章を直す**：直したいファイルを開き、右上の鉛筆アイコン（Edit）で編集 →「Commit changes」。
 - **サイト名・作者名・自己紹介**：`_config.yml` の `title`・`title_kana`・`author`・`profile` を編集。
