@@ -13,12 +13,12 @@ platform_en: Steam (Windows) / Demo on unityroom
 languages: 日本語・英語
 languages_en: Japanese, English
 color: "#d6a866"
-image: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4522880/554320a846e6e4fb827b034dcb6630627093fa08/header_japanese.jpg?t=1796531226
-image_en: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4522880/6a8ff02c859b942d9cf4693dedd9823c9c5f8fec/header.jpg?t=1796531226
+image: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4522880/8566a88a21652be8d1027bd5068ae263af16e6fb/header_japanese.jpg?t=1797029498
+image_en: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4522880/81e4aae78de5cdd3b33688e43bba3d8d5178e5e2/header.jpg?t=1797029498
 screenshots:
-  - https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4522880/18a08ef2cdf6076a5652129ad2a26d4c66b9d552/ss_18a08ef2cdf6076a5652129ad2a26d4c66b9d552.1920x1080.jpg?t=1796531226
+  - https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4522880/02ea4582ece9a880ddff082dad50b530a1846dd3/ss_02ea4582ece9a880ddff082dad50b530a1846dd3.1920x1080.jpg?t=1797029498
 screenshots_en:
-  - https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4522880/95a0fe05405173acd9378a64b6f98fc501122641/ss_95a0fe05405173acd9378a64b6f98fc501122641.1920x1080.jpg?t=1796531226
+  - https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4522880/44c422b3d62cbf3312a581725bd214d93b0af3fd/ss_44c422b3d62cbf3312a581725bd214d93b0af3fd.1920x1080.jpg?t=1797029498
 catch: 家主が消えた邸宅には、数えきれないほどのパズルが残されていた。
 catch_en: The owner has vanished, leaving behind a mansion filled with countless puzzles.
 links:
