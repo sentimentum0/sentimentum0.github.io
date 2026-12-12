@@ -3,10 +3,10 @@ layout: game
 title: KAKUMO Scene
 title_en: KAKUMO Scene
 short: KAKUMO Scene
-# 発売日（並び順に使います）。DLsite で発売されたら日付と表示を書き換えてください
-release: "2026-12-31"
-release_label: 近日発売
-release_label_en: Coming soon
+# 発売日（並び順に使います）
+release: "2026-12-12"
+release_label: 2026年12月12日 発売
+release_label_en: Released December 12, 2026
 genre: 背景生成ソフト
 genre_en: Background generator
 platform: Windows 10 / 11（64bit）
@@ -30,13 +30,13 @@ tags:
     en: No credit required
   - ja: インターネット不要
     en: Works offline
-  - ja: 体験版あり
-    en: Free trial
-# url が空のボタンは「押せない表示」になります。DLsite の作品ページができたら URL を入れてください
+  - ja: 体験版は近日公開
+    en: Free trial coming soon
+# url が空のボタンは「押せない表示」になります
 links:
-  - label: DLsite で近日発売
-    label_en: Coming soon on DLsite
-    url: ""
+  - label: BOOTH で購入する
+    label_en: Buy on BOOTH
+    url: https://sentimentum.booth.pm/items/9366139
 screenshot_cols: 2
 screenshots:
   - assets/images/kakumo-scene/ui.jpg
@@ -89,7 +89,7 @@ body_en: |
 
   ## Before you buy
   - An NVIDIA GPU is required. AMD and Intel GPUs and Macs are not supported.
-  - Please try the free trial first to make sure it runs on your PC. The trial adds a watermark and is not for commercial use.
+  - A free trial (watermarked, not for commercial use) is coming soon, so you can check that it runs on your PC before buying.
   - A generated image could, by chance, resemble an existing work. Please check before you publish.
   - See the bundled terms of use for full details.
 ---
@@ -127,6 +127,6 @@ AIモデルをソフトに同梱しているので、インストール後はイ
 
 ## ご購入の前に
 - NVIDIA製GPUが必要です。AMD・Intel製GPU、Macには対応していません。
-- 無料の体験版で、お使いのPCで動くか確認してからご購入ください（体験版は透かし入り、商用利用不可です）。
+- お使いのPCで動くか確認できる無料の体験版（透かし入り、商用利用不可）を近日公開予定です。
 - 生成画像が既存の作品と偶然似る可能性はゼロではありません。公開前にご自身で確認してください。
 - 詳しい利用条件は、同梱の利用規約をご確認ください。
