@@ -46,10 +46,9 @@ plugins:
 # サイトの公開URL（サイトマップに使われます）
 url: https://sentimentum0.github.io
 
-# ===== コメント欄（Cusdis）=====
-# app_id を入れると、各ゲームのページの下にコメント欄が出ます（空のあいだは出ません）。
-# GitHub などへのログインは不要で、名前だけで書き込めます。コメントは承認したものだけが表示されます。
-# app_id は https://cusdis.com のダッシュボードで確認できます（README の「コメント欄」参照）。
-cusdis:
-  host: https://cusdis.com
-  app_id: ""
+# ===== コメント欄（Waline）=====
+# server_url を入れると、各ゲームのページの下にコメント欄が出ます（空のあいだは出ません）。
+# GitHub などへのログインは不要で、ニックネームだけで書き込めます。
+# server_url は Vercel に置いた Waline のアドレス（例：https://senti-comments.vercel.app）。README の「コメント欄」参照。
+waline:
+  server_url: ""

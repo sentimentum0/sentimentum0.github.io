@@ -126,13 +126,17 @@ index.html           トップページ（作品一覧）
 
 Settings → Pages →「Custom domain」にドメインを入力し、ドメイン側の DNS で GitHub Pages を指す設定をします（GitHub のドキュメント「Managing a custom domain for your GitHub Pages site」参照）。
 
-## コメント欄（Cusdis）
+## コメント欄（Waline）
 
-各ゲームのページの下に、訪れた人がコメントを書ける欄を出せます。GitHub などへのログインは不要で、名前とコメントだけで書き込めます。届いたコメントは、承認したものだけがページに表示されます。
+各ゲームのページの下に、訪れた人がコメントを書ける欄を出せます。ログインは不要で、ニックネームだけで書き込めます。コメントは自分で用意した Waline のサーバー（Vercel ＋ Neon、どちらも無料枠）に保存されます。
 
-1. https://cusdis.com を開き、右上の **Start for free**（または Sign in）から登録・ログインする。
-2. ダッシュボードで **New website**（Add website）を押し、名前（例：Senti Lumen）を入れて作成する。
-3. 作成したサイトの **Embed code**（埋め込みコード）を開き、`data-app-id="…"` の値をコピーする。
-4. `_config.yml` の `cusdis:` の `app_id: ""` の `""` の中に貼って保存する。
+1. https://waline.js.org/jp/guide/deploy/vercel.html の手順で、Vercel に Waline を置き、Neon のデータベースを作ってテーブルを作成する（SQL を貼って Run）。
+2. Vercel のプロジェクトの **Settings → Environment Variables** に次を追加して、**Redeploy** する。
+   - `SITE_NAME` = `Senti Lumen`
+   - `SITE_URL` = `https://sentimentum0.github.io`
+   - `SECURE_DOMAINS` = `sentimentum0.github.io`（ほかのサイトから使われないようにする）
+   - `COMMENT_AUDIT` = `true`（承認したコメントだけを表示する。不要なら入れない）
+3. すぐに `https://（Vercel のアドレス）/ui/register` を開いて管理者を登録する（**最初に登録した人が管理者**になります）。
+4. `_config.yml` の `waline:` の `server_url: ""` に Vercel のアドレス（末尾の `/` なし）を入れて保存する。
 
-届いたコメントはダッシュボードで **Approve**（承認）すると表示されます。設定（Settings）でメール通知をオンにすると、コメントが届いたときにメールで知らせてくれます。ソフトウェアのページには出しません（出したい場合は `_layouts/game.html` の `kind == "games"` の条件を外します）。
+コメントの承認・削除・返信は `https://（Vercel のアドレス）/ui` から行えます。ソフトウェアのページには出しません（出したい場合は `_layouts/game.html` の `kind == "games"` の条件を外します）。

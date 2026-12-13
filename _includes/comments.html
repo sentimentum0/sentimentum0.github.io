@@ -1,23 +1,27 @@
-{%- comment -%}Cusdis のコメント欄。_config.yml の cusdis.app_id が空なら何も出さない。表示言語に合わせて日本語／英語を切り替える{%- endcomment -%}
-{%- if site.cusdis.app_id and site.cusdis.app_id != "" -%}
-{%- assign _id = page.url | split: "/" | last | remove: ".html" -%}
+{%- comment -%}Waline のコメント欄。_config.yml の waline.server_url が空なら何も出さない。表示言語に合わせて日本語／英語を切り替える{%- endcomment -%}
+{%- if site.waline.server_url and site.waline.server_url != "" -%}
 <section class="band comments" id="comments">
   <h2>{% include t.html ja="コメント" en="Comments" %}</h2>
-  <p class="note">{% include t.html ja="感想や応援のコメントをお気軽にどうぞ。ログインは不要です。いただいたコメントは、確認後に表示されます。" en="Leave your thoughts or a word of support. No sign-in needed. Comments appear after review." %}</p>
-  <div id="cusdis_thread"
-    data-host="{{ site.cusdis.host }}"
-    data-app-id="{{ site.cusdis.app_id }}"
-    data-page-id="{{ _id }}"
-    data-page-url="{{ page.url | absolute_url }}"
-    data-page-title="{{ page.title | escape }}"
-    data-theme="dark"></div>
-  <script>
-  (function(){
-    var h='{{ site.cusdis.host }}';
-    function add(src){var s=document.createElement('script');s.src=src;s.async=false;document.body.appendChild(s);}
-    if(document.documentElement.dataset.lang!=='en'){add(h+'/js/widget/lang/ja.js');}
-    add(h+'/js/cusdis.es.js');
-  })();
+  <p class="note">{% include t.html ja="感想や応援のコメントをお気軽にどうぞ。ログインは不要です。" en="Leave your thoughts or a word of support. No sign-in needed." %}</p>
+  <div id="waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+    const en = document.documentElement.dataset.lang === 'en';
+    init({
+      el: '#waline',
+      serverURL: '{{ site.waline.server_url }}',
+      path: '{{ page.url }}',
+      lang: en ? 'en' : 'jp',
+      dark: 'html',
+      login: 'disable',
+      meta: ['nick'],
+      requiredMeta: ['nick'],
+      reaction: false,
+      search: false,
+      imageUploader: false,
+      pageSize: 10,
+    });
   </script>
 </section>
 {%- endif -%}
