@@ -1,29 +1,27 @@
-{%- comment -%}giscus のコメント欄。_config.yml の giscus.category_id が空なら何も出さない。表示言語に合わせて日本語／英語を切り替える{%- endcomment -%}
-{%- if site.giscus.category_id and site.giscus.category_id != "" -%}
+{%- comment -%}Waline のコメント欄。_config.yml の waline.server_url が空なら何も出さない。表示言語に合わせて日本語／英語を切り替える{%- endcomment -%}
+{%- if site.waline.server_url and site.waline.server_url != "" -%}
 <section class="band comments" id="comments">
   <h2>{% include t.html ja="コメント" en="Comments" %}</h2>
-  <p class="note">{% include t.html ja="感想や応援のコメントをお気軽にどうぞ（書き込みには GitHub アカウントが必要です）。" en="Leave your thoughts or a word of support (a GitHub account is needed to post)." %}</p>
-  <div class="giscus"></div>
-  <script>
-  (function(){
-    var s=document.createElement('script');
-    s.src='https://giscus.app/client.js';
-    s.setAttribute('data-repo','{{ site.giscus.repo }}');
-    s.setAttribute('data-repo-id','{{ site.giscus.repo_id }}');
-    s.setAttribute('data-category','{{ site.giscus.category }}');
-    s.setAttribute('data-category-id','{{ site.giscus.category_id }}');
-    s.setAttribute('data-mapping','specific');
-    s.setAttribute('data-term','{{ page.url | split: "/" | last | remove: ".html" }}');
-    s.setAttribute('data-strict','1');
-    s.setAttribute('data-reactions-enabled','1');
-    s.setAttribute('data-emit-metadata','0');
-    s.setAttribute('data-input-position','top');
-    s.setAttribute('data-theme','transparent_dark');
-    s.setAttribute('data-lang',document.documentElement.dataset.lang==='en'?'en':'ja');
-    s.setAttribute('data-loading','lazy');
-    s.crossOrigin='anonymous'; s.async=true;
-    document.currentScript.parentNode.querySelector('.giscus').appendChild(s);
-  })();
+  <p class="note">{% include t.html ja="感想や応援のコメントをお気軽にどうぞ。ログインは不要です。" en="Leave your thoughts or a word of support. No sign-in needed." %}</p>
+  <div id="waline"></div>
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <script type="module">
+    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+    const en = document.documentElement.dataset.lang === 'en';
+    init({
+      el: '#waline',
+      serverURL: '{{ site.waline.server_url }}',
+      path: '{{ page.url }}',
+      lang: en ? 'en' : 'jp',
+      dark: 'html',
+      login: 'disable',
+      meta: ['nick'],
+      requiredMeta: ['nick'],
+      reaction: false,
+      search: false,
+      imageUploader: false,
+      pageSize: 10,
+    });
   </script>
 </section>
 {%- endif -%}

@@ -126,14 +126,17 @@ index.html           トップページ（作品一覧）
 
 Settings → Pages →「Custom domain」にドメインを入力し、ドメイン側の DNS で GitHub Pages を指す設定をします（GitHub のドキュメント「Managing a custom domain for your GitHub Pages site」参照）。
 
-## コメント欄（giscus）
+## コメント欄（Waline）
 
-各ゲームのページの下に、訪れた人がコメントを書ける欄を出せます。コメントはこのリポジトリの「Discussions」に保存され、書き込むには GitHub アカウントが必要です。
+各ゲームのページの下に、訪れた人がコメントを書ける欄を出せます。ログインは不要で、ニックネームだけで書き込めます。コメントは自分で用意した Waline のサーバー（Vercel ＋ Neon、どちらも無料枠）に保存されます。
 
-1. リポジトリの **Settings → General → Features** で **Discussions** にチェックを入れる。
-2. **Discussions** タブを開き、カテゴリの編集（鉛筆アイコン）から **「Comments」** という名前のカテゴリを作る。形式は **Announcement**（管理者と giscus だけがスレッドを作れる）を選ぶ。
-3. https://github.com/apps/giscus を開いて **Install** し、このリポジトリだけを選ぶ。
-4. https://giscus.app/ja を開き、「リポジトリ」に `sentimentum0/sentimentum0.github.io`、「Discussion のカテゴリ」に「Comments」を選ぶ。下の「giscus を有効化」に出るコードの `data-category-id="…"` の値をコピーする。
-5. `_config.yml` の `giscus:` の `category_id: ""` の `""` の中に貼って保存する。
+1. https://waline.js.org/jp/guide/deploy/vercel.html の手順で、Vercel に Waline を置き、Neon のデータベースを作ってテーブルを作成する（SQL を貼って Run）。
+2. Vercel のプロジェクトの **Settings → Environment Variables** に次を追加して、**Redeploy** する。
+   - `SITE_NAME` = `Senti Lumen`
+   - `SITE_URL` = `https://sentimentum0.github.io`
+   - `SECURE_DOMAINS` = `sentimentum0.github.io`（ほかのサイトから使われないようにする）
+   - `COMMENT_AUDIT` = `true`（承認したコメントだけを表示する。不要なら入れない）
+3. すぐに `https://（Vercel のアドレス）/ui/register` を開いて管理者を登録する（**最初に登録した人が管理者**になります）。
+4. `_config.yml` の `waline:` の `server_url: ""` に Vercel のアドレス（末尾の `/` なし）を入れて保存する。
 
-コメントの削除や返信は、Discussions タブから行えます。ソフトウェアのページには出しません（出したい場合は `_layouts/game.html` の `kind == "games"` の条件を外します）。
+コメントの承認・削除・返信は `https://（Vercel のアドレス）/ui` から行えます。ソフトウェアのページには出しません（出したい場合は `_layouts/game.html` の `kind == "games"` の条件を外します）。
