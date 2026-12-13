@@ -20,12 +20,13 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Outfit:wght@200;300;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ root }}assets/style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="{{ root }}index.html">{{ site.title }}</a>
+  {%- assign _bw = site.title | split: " " -%}
+  <a class="brand" href="{{ root }}index.html"><span class="w1">{{ _bw | first }}</span>{% if _bw.size > 1 %} <span class="w2">{{ _bw | last }}</span>{% endif %}</a>
   <nav>
     <a href="{{ root }}index.html#games">{% include t.html ja="ゲーム" en="Games" %}</a>
     <a href="{{ root }}index.html#software">{% include t.html ja="ソフトウェア" en="Software" %}</a>

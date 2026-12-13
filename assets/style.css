@@ -17,7 +17,8 @@ img{max-width:100%;display:block}
 [data-lang=ja] .en,[data-lang=en] .ja{display:none!important}
 
 .top{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);background:rgba(12,15,29,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.brand{font:700 20px/1 Outfit,sans-serif;letter-spacing:.04em;text-decoration:none}
+.brand{font:20px/1 Outfit,sans-serif;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
+.brand .w1{font-weight:300}.brand .w2{font-weight:800;color:#cfd7ff}
 .top nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .top nav a{text-decoration:none;color:var(--mute);padding:10px 2px}
 .top nav a:hover{color:var(--ink)}
@@ -31,8 +32,23 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 24px}
 /* トップ */
 .hero{padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(16px,3vw,32px);max-width:1240px;margin:0 auto;display:grid;gap:24px;
   background:radial-gradient(60% 80% at 80% 0%,#1d2550 0%,transparent 70%)}
-.hero h1{font:700 clamp(40px,7vw,76px)/1.05 Outfit,sans-serif;letter-spacing:.03em;margin:0}
-.kana{margin:8px 0 0;color:var(--mute);font-size:15px;letter-spacing:.2em}
+/* タイトルロゴ：細い「Senti」＋光る「Lumen」 */
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;font:500 13px/1 Outfit,sans-serif;letter-spacing:.38em;color:#b9c3ff}
+.eyebrow span{letter-spacing:.12em;color:var(--mute);font-weight:300;padding-left:14px;border-left:1px solid var(--line)}
+.logo{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .22em;font-family:Outfit,sans-serif;font-size:clamp(52px,10vw,124px);line-height:.95;text-transform:uppercase}
+.logo .w1{font-weight:200;letter-spacing:.16em;color:#dfe4ff}
+.logo .w2{position:relative;font-weight:800;letter-spacing:.06em;
+  background:linear-gradient(100deg,#ffffff 0%,#cfd7ff 30%,#8fa3ff 55%,#7fe3ff 75%,#ffffff 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(143,163,255,.45))}
+.logo .w2::after{content:"";position:absolute;right:-.18em;top:-.06em;width:.2em;height:.2em;
+  background:radial-gradient(circle,#fff 0 18%,rgba(255,255,255,.7) 19% 26%,transparent 60%);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+@media (prefers-reduced-motion:no-preference){
+  .logo .w2{animation:shine 9s ease-in-out infinite}@keyframes shine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+  .logo .w2::after{animation:twinkle 3.2s ease-in-out infinite}@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+}
+.kana{margin:14px 0 0;color:var(--mute);font-size:14px;letter-spacing:.5em;display:flex;align-items:center;gap:14px}
+.kana::before{content:"";width:48px;height:1px;background:linear-gradient(90deg,transparent,#8fa3ff)}
 .author{font:700 22px/1.3 Outfit,"Zen Kaku Gothic New",sans-serif;margin:0 0 12px}
 .author span{font-family:"Zen Kaku Gothic New",sans-serif;font-size:16px;color:var(--mute);font-weight:400}
 .lead{font-size:clamp(18px,2.2vw,24px);font-weight:700;margin:12px 0 4px;text-wrap:balance}
@@ -95,6 +111,8 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 24px}
 .shots:empty{display:none}
 .shots.cols2{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
 .shots.cols2 img:first-child{grid-column:1/-1}
+.comments{padding-top:0}
+.comments .note{color:var(--mute);margin:-12px 0 20px;font-size:14px}
 .pager{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;border-top:1px solid var(--line);font-size:15px}
 .pager a{color:var(--mute);text-decoration:none;padding:10px 0}
 .pager a:hover{color:var(--ink)}
@@ -107,6 +125,7 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 24px}
 @media (max-width:760px){
   .game-hero,.game-main{grid-template-columns:1fr}
   .grid.wide .card a{grid-template-columns:1fr}
+  .eyebrow span{border-left:0;padding-left:0}
   .pager{grid-template-columns:1fr 1fr}.pager a:nth-child(2){display:none}
   .sky text{display:none}.sky .star circle:nth-child(2){r:14}
 }

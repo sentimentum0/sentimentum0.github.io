@@ -11,7 +11,9 @@ layout: default
 {%- assign ys = "150,70,120,40,100,55,135,80" | split: "," -%}
 <section class="hero">
   <div class="hero-text">
-    <h1>{{ site.title }}</h1>
+    {%- assign _tw = site.title | split: " " -%}
+    <p class="eyebrow">SENTIMENTUM<span>Indie Games &amp; Creative Tools</span></p>
+    <h1 class="logo" aria-label="{{ site.title }}"><span class="w1">{{ _tw | first }}</span>{% if _tw.size > 1 %}<span class="w2">{{ _tw | last }}</span>{% endif %}</h1>
     {% if site.title_kana %}<p class="kana">{{ site.title_kana }}</p>{% endif %}
     <p class="lead">{% include t.html ja="心が動く物語と、ひらめきの謎を。" en="Stories that move you, puzzles that spark." %}</p>
     <p class="sub">{% include t.html ja="脱出ゲーム・パズル・リズムゲーム・謎解きアドベンチャー、そして創作のためのソフトウェア" en="Escape rooms, puzzles, rhythm games, mystery adventures, and software for creators" %}</p>

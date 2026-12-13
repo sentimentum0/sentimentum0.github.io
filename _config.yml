@@ -45,3 +45,12 @@ plugins:
 
 # サイトの公開URL（サイトマップに使われます）
 url: https://sentimentum0.github.io
+
+# ===== コメント欄（giscus）=====
+# category_id を入れると、各ゲームのページの下にコメント欄が出ます（空のあいだは出ません）。
+# 値は https://giscus.app/ja の設定画面で確認できます（README の「コメント欄」参照）。
+giscus:
+  repo: sentimentum0/sentimentum0.github.io
+  repo_id: R_kgDOWIhjHQ
+  category: Comments
+  category_id: ""

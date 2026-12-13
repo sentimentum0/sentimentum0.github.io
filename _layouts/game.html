@@ -52,6 +52,8 @@ layout: default
   </section>
   {%- endif -%}
 
+  {%- if kind == "games" -%}{% include comments.html %}{%- endif -%}
+
   <nav class="band pager">
     {%- if prev_i >= 0 -%}{%- assign p = games[prev_i] -%}<a href="{{ root }}{{ kind }}/{{ p.url | split: '/' | last }}">← {% include t.html ja=p.title en=p.title_en %}</a>{%- else -%}<span></span>{%- endif -%}
     {%- if kind == "software" -%}<a href="{{ root }}index.html#software">{% include t.html ja="ソフトウェア一覧" en="All software" %}</a>{%- else -%}<a href="{{ root }}index.html#games">{% include t.html ja="作品一覧" en="All games" %}</a>{%- endif -%}

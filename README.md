@@ -125,3 +125,15 @@ index.html           トップページ（作品一覧）
 ### 独自ドメインを使う場合（任意）
 
 Settings → Pages →「Custom domain」にドメインを入力し、ドメイン側の DNS で GitHub Pages を指す設定をします（GitHub のドキュメント「Managing a custom domain for your GitHub Pages site」参照）。
+
+## コメント欄（giscus）
+
+各ゲームのページの下に、訪れた人がコメントを書ける欄を出せます。コメントはこのリポジトリの「Discussions」に保存され、書き込むには GitHub アカウントが必要です。
+
+1. リポジトリの **Settings → General → Features** で **Discussions** にチェックを入れる。
+2. **Discussions** タブを開き、カテゴリの編集（鉛筆アイコン）から **「Comments」** という名前のカテゴリを作る。形式は **Announcement**（管理者と giscus だけがスレッドを作れる）を選ぶ。
+3. https://github.com/apps/giscus を開いて **Install** し、このリポジトリだけを選ぶ。
+4. https://giscus.app/ja を開き、「リポジトリ」に `sentimentum0/sentimentum0.github.io`、「Discussion のカテゴリ」に「Comments」を選ぶ。下の「giscus を有効化」に出るコードの `data-category-id="…"` の値をコピーする。
+5. `_config.yml` の `giscus:` の `category_id: ""` の `""` の中に貼って保存する。
+
+コメントの削除や返信は、Discussions タブから行えます。ソフトウェアのページには出しません（出したい場合は `_layouts/game.html` の `kind == "games"` の条件を外します）。
