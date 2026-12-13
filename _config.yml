@@ -32,6 +32,10 @@ collections:
   games:
     output: true
     permalink: /games/:name.html
+  # ===== ソフトウェア（_software フォルダの .md ファイル1つ＝1本）=====
+  software:
+    output: true
+    permalink: /software/:name.html
 
 markdown: kramdown
 exclude: [README.md, Gemfile, Gemfile.lock]

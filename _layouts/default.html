@@ -28,6 +28,7 @@
   <a class="brand" href="{{ root }}index.html">{{ site.title }}</a>
   <nav>
     <a href="{{ root }}index.html#games">{% include t.html ja="作品" en="Games" %}</a>
+    {%- if site.software.size > 0 -%}<a href="{{ root }}index.html#software">{% include t.html ja="ソフト" en="Software" %}</a>{%- endif -%}
     <a href="{{ root }}index.html#about">{% include t.html ja="プロフィール" en="About" %}</a>
     <button class="lang" type="button" aria-label="Language / 言語"><span class="ja">EN</span><span class="en">日本語</span></button>
   </nav>
