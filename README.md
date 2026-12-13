@@ -126,14 +126,13 @@ index.html           トップページ（作品一覧）
 
 Settings → Pages →「Custom domain」にドメインを入力し、ドメイン側の DNS で GitHub Pages を指す設定をします（GitHub のドキュメント「Managing a custom domain for your GitHub Pages site」参照）。
 
-## コメント欄（giscus）
+## コメント欄（Cusdis）
 
-各ゲームのページの下に、訪れた人がコメントを書ける欄を出せます。コメントはこのリポジトリの「Discussions」に保存され、書き込むには GitHub アカウントが必要です。
+各ゲームのページの下に、訪れた人がコメントを書ける欄を出せます。GitHub などへのログインは不要で、名前とコメントだけで書き込めます。届いたコメントは、承認したものだけがページに表示されます。
 
-1. リポジトリの **Settings → General → Features** で **Discussions** にチェックを入れる。
-2. **Discussions** タブを開き、カテゴリの編集（鉛筆アイコン）から **「Comments」** という名前のカテゴリを作る。形式は **Announcement**（管理者と giscus だけがスレッドを作れる）を選ぶ。
-3. https://github.com/apps/giscus を開いて **Install** し、このリポジトリだけを選ぶ。
-4. https://giscus.app/ja を開き、「リポジトリ」に `sentimentum0/sentimentum0.github.io`、「Discussion のカテゴリ」に「Comments」を選ぶ。下の「giscus を有効化」に出るコードの `data-category-id="…"` の値をコピーする。
-5. `_config.yml` の `giscus:` の `category_id: ""` の `""` の中に貼って保存する。
+1. https://cusdis.com を開き、右上の **Start for free**（または Sign in）から登録・ログインする。
+2. ダッシュボードで **New website**（Add website）を押し、名前（例：Senti Lumen）を入れて作成する。
+3. 作成したサイトの **Embed code**（埋め込みコード）を開き、`data-app-id="…"` の値をコピーする。
+4. `_config.yml` の `cusdis:` の `app_id: ""` の `""` の中に貼って保存する。
 
-コメントの削除や返信は、Discussions タブから行えます。ソフトウェアのページには出しません（出したい場合は `_layouts/game.html` の `kind == "games"` の条件を外します）。
+届いたコメントはダッシュボードで **Approve**（承認）すると表示されます。設定（Settings）でメール通知をオンにすると、コメントが届いたときにメールで知らせてくれます。ソフトウェアのページには出しません（出したい場合は `_layouts/game.html` の `kind == "games"` の条件を外します）。
