@@ -30,13 +30,16 @@ tags:
     en: No credit required
   - ja: インターネット不要
     en: Works offline
-  - ja: 体験版は近日公開
-    en: Free trial coming soon
+  - ja: 無料体験版あり
+    en: Free trial
 # url が空のボタンは「押せない表示」になります
 links:
   - label: BOOTH で購入する
     label_en: Buy on BOOTH
     url: https://sentimentum.booth.pm/items/9366139
+  - label: 体験版をダウンロード
+    label_en: Download the free trial
+    url: https://github.com/sentimentum0/kakumo-trials/releases/tag/scene-1.0.0
 screenshot_cols: 2
 screenshots:
   - assets/images/kakumo-scene/ui.jpg
@@ -89,7 +92,7 @@ body_en: |
 
   ## Before you buy
   - An NVIDIA GPU is required. AMD and Intel GPUs and Macs are not supported.
-  - A free trial (watermarked, not for commercial use) is coming soon, so you can check that it runs on your PC before buying.
+  - A free trial (watermarked, not for commercial use) is available, so you can check that it runs on your PC before buying. Download all of its files into one folder and run the .exe.
   - A generated image could, by chance, resemble an existing work. Please check before you publish.
   - See the bundled terms of use for full details.
 ---
@@ -127,6 +130,6 @@ AIモデルをソフトに同梱しているので、インストール後はイ
 
 ## ご購入の前に
 - NVIDIA製GPUが必要です。AMD・Intel製GPU、Macには対応していません。
-- お使いのPCで動くか確認できる無料の体験版（透かし入り、商用利用不可）を近日公開予定です。
+- お使いのPCで動くか確認できる無料の体験版（透かし入り、商用利用不可）があります。ダウンロードページのファイルをすべて同じフォルダに保存してから、exe を実行してください。
 - 生成画像が既存の作品と偶然似る可能性はゼロではありません。公開前にご自身で確認してください。
 - 詳しい利用条件は、同梱の利用規約をご確認ください。

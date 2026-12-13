@@ -30,16 +30,16 @@ tags:
     en: Works offline
   - ja: 回数制限なし
     en: No usage limits
-  - ja: 体験版は近日公開
-    en: Free trial coming soon
-# url が空のボタンは「押せない表示」になります。体験版を公開したら url を入れてください
+  - ja: 無料体験版あり
+    en: Free trial
+# url が空のボタンは「押せない表示」になります
 links:
   - label: BOOTH で購入する
     label_en: Buy on BOOTH
     url: https://sentimentum.booth.pm/items/9374307
   - label: 体験版をダウンロード
     label_en: Download the free trial
-    url: ""
+    url: https://github.com/sentimentum0/kakumo-trials/releases/download/cutout-1.0.0/KAKUMO_Cutout_Trial_1.0.0.zip
 screenshot_cols: 2
 screenshots:
   - assets/images/kakumo-cutout/sample_04.jpg
@@ -80,7 +80,7 @@ body_en: |
   ## Before you buy
   - For Windows 10 / 11 (64-bit). Macs are not supported.
   - It runs faster with a GPU, and also works without one.
-  - A free trial (saved images are watermarked) is coming soon, so you can check the results on your own images before buying.
+  - A free trial is available (saved images are watermarked), so you can check the results on your own images before buying.
   - Results depend on the image. Use the click selection and the brush to touch up anything the automatic cut-out misses.
   - See the bundled terms of use for full details.
 ---
@@ -108,6 +108,6 @@ AIはソフトに同梱されているので、インストール後はインタ
 ## ご購入の前に
 - Windows 10 / 11（64bit）専用です。Mac には対応していません。
 - GPUがあると高速に動作します。GPUがなくても動きます。
-- 無料の体験版（保存画像に透かし入り）を近日公開予定です。お手持ちの画像で仕上がりを確かめてからご購入いただけます。
+- 無料の体験版（保存画像に透かし入り）があります。お手持ちの画像で仕上がりを確かめてからご購入いただけます。
 - 仕上がりは画像によって異なります。自動で消しきれない部分は「クリックで選ぶ」や手直しブラシで直せます。
 - 詳しくは同梱の利用規約をご確認ください。
