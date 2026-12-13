@@ -51,4 +51,4 @@ url: https://sentimentum0.github.io
 # GitHub などへのログインは不要で、ニックネームだけで書き込めます。
 # server_url は Vercel に置いた Waline のアドレス（例：https://senti-comments.vercel.app）。README の「コメント欄」参照。
 waline:
-  server_url: ""
+  server_url: "https://senti-comments.vercel.app"
