@@ -3,10 +3,10 @@ layout: game
 title: KAKUMO Cutout
 title_en: KAKUMO Cutout
 short: KAKUMO Cutout
-# 発売日（並び順に使います）。発売日が決まったら release と release_label を書き換えてください
-release: "2026-12-20"
-release_label: 近日発売
-release_label_en: Coming soon
+# 発売日（並び順に使います）
+release: "2026-12-13"
+release_label: 2026年12月13日 発売
+release_label_en: Released December 13, 2026
 genre: 背景透過・切り抜きソフト
 genre_en: Background remover
 platform: Windows 10 / 11（64bit）
@@ -32,11 +32,11 @@ tags:
     en: No usage limits
   - ja: 体験版は近日公開
     en: Free trial coming soon
-# url が空のボタンは「押せない表示」になります。BOOTH のページができたら url を入れてください
+# url が空のボタンは「押せない表示」になります。体験版を公開したら url を入れてください
 links:
   - label: BOOTH で購入する
     label_en: Buy on BOOTH
-    url: ""
+    url: https://sentimentum.booth.pm/items/9374307
   - label: 体験版をダウンロード
     label_en: Download the free trial
     url: ""
