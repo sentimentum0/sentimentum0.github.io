@@ -24,6 +24,13 @@
 <link rel="stylesheet" href="{{ root }}assets/style.css">
 </head>
 <body>
+<div class="bgfx" aria-hidden="true">
+  <div class="nebula"></div>
+  <canvas class="stars"></canvas>
+  <div class="orbits"><i></i><i></i><i></i></div>
+  <div class="floor"><div class="plane"></div></div>
+  <div class="sweep"></div>
+</div>
 <header class="top">
   {%- assign _bw = site.title | split: " " -%}
   <a class="brand" href="{{ root }}index.html"><span class="mark" aria-hidden="true"></span><span class="w1">{{ _bw | first }}</span>{% if _bw.size > 1 %} <span class="w2">{{ _bw | last }}</span>{% endif %}</a>

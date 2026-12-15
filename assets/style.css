@@ -11,14 +11,53 @@
   --disp:"Chakra Petch","Zen Kaku Gothic New",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;
+body{margin:0;color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;background:var(--bg)}
+
+/* ===== 背景：星雲・星・軌道リング・地平のグリッド・走査光 ===== */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
   background:
-    radial-gradient(70% 50% at 85% -10%,rgba(79,227,255,.16),transparent 70%),
-    radial-gradient(60% 50% at -10% 30%,rgba(124,156,255,.10),transparent 70%),
-    linear-gradient(rgba(79,227,255,.045) 1px,transparent 1px) 0 0/48px 48px,
-    linear-gradient(90deg,rgba(79,227,255,.045) 1px,transparent 1px) 0 0/48px 48px,
-    var(--bg);
-  background-attachment:fixed}
+    linear-gradient(rgba(79,227,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,rgba(79,227,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+    radial-gradient(120% 80% at 50% 0%,#0b1630 0%,#060a16 55%,#03050b 100%)}
+.bgfx .nebula{position:absolute;inset:-20%;filter:blur(40px);opacity:.9;
+  background:
+    radial-gradient(32% 26% at 78% 18%,rgba(79,227,255,.22),transparent 70%),
+    radial-gradient(28% 30% at 88% 42%,rgba(124,92,255,.22),transparent 70%),
+    radial-gradient(30% 24% at 14% 30%,rgba(255,79,190,.12),transparent 70%),
+    radial-gradient(40% 30% at 30% 78%,rgba(60,110,255,.14),transparent 70%),
+    radial-gradient(22% 18% at 62% 62%,rgba(255,181,71,.06),transparent 70%)}
+.bgfx .stars{position:absolute;inset:0;width:100%;height:100%}
+/* 右上の観測用リング */
+.bgfx .orbits{position:absolute;right:-18vmin;top:-22vmin;width:90vmin;height:90vmin}
+.bgfx .orbits i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(79,227,255,.16)}
+.bgfx .orbits i:nth-child(1){border-style:dashed;border-color:rgba(79,227,255,.22)}
+.bgfx .orbits i:nth-child(2){inset:14%;border-color:rgba(124,156,255,.16);border-top-color:rgba(79,227,255,.55)}
+.bgfx .orbits i:nth-child(3){inset:30%;border:1px dotted rgba(79,227,255,.28)}
+.bgfx .orbits i:nth-child(2)::after{content:"";position:absolute;top:50%;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+/* 下側：奥へ続くグリッドの床 */
+.bgfx .floor{position:absolute;left:-50%;right:-50%;bottom:0;height:42vh;perspective:340px;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+.bgfx .plane{position:absolute;inset:-100% 0 0;transform-origin:50% 100%;transform:rotateX(72deg);
+  background:
+    linear-gradient(rgba(79,227,255,.35) 1px,transparent 1px) 0 0/64px 64px,
+    linear-gradient(90deg,rgba(79,227,255,.35) 1px,transparent 1px) 0 0/64px 64px}
+.bgfx .floor::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(79,227,255,.7),transparent);box-shadow:0 0 24px 4px rgba(79,227,255,.25)}
+/* 画面をゆっくり横切る走査光 */
+.bgfx .sweep{position:absolute;left:0;right:0;top:-30%;height:30%;
+  background:linear-gradient(to bottom,transparent,rgba(79,227,255,.045) 85%,rgba(79,227,255,.12) 99%,transparent);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .bgfx .nebula{animation:neb 40s ease-in-out infinite alternate}
+  @keyframes neb{to{transform:translate(-3%,2%) scale(1.06)}}
+  .bgfx .orbits i:nth-child(1){animation:spin 120s linear infinite}
+  .bgfx .orbits i:nth-child(2){animation:spin 40s linear infinite reverse}
+  .bgfx .orbits i:nth-child(3){animation:spin 80s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bgfx .plane{animation:fly 4s linear infinite}
+  @keyframes fly{to{background-position:0 64px,0 0}}
+  .bgfx .sweep{animation:sweep 11s ease-in infinite}
+  @keyframes sweep{0%{transform:translateY(0);opacity:0}8%{opacity:1}60%{transform:translateY(440%);opacity:1}61%,100%{opacity:0;transform:translateY(440%)}}
+}
+@media (max-width:640px){.bgfx .orbits{right:-40vmin;top:-30vmin;width:110vmin;height:110vmin}.bgfx .floor{height:30vh}}
 /* 走査線と周辺減光 */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
