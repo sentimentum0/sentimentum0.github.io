@@ -12,12 +12,20 @@ layout: default
 <section class="hero">
   <div class="hero-text">
     {%- assign _tw = site.title | split: " " -%}
-    <p class="eyebrow">SENTIMENTUM<span>Indie Games &amp; Creative Tools</span></p>
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>SYSTEM ONLINE<span class="sep">//</span>{% include t.html ja=site.tagline.ja en=site.tagline.en %}</p>
     <h1 class="logo" aria-label="{{ site.title }}"><span class="w1">{{ _tw | first }}</span>{% if _tw.size > 1 %}<span class="w2">{{ _tw | last }}</span>{% endif %}</h1>
     {% if site.title_kana %}<p class="kana">{{ site.title_kana }}</p>{% endif %}
     <p class="lead">{% include t.html ja="心が動く物語と、ひらめきの謎を。" en="Stories that move you, puzzles that spark." %}</p>
-    <p class="sub">{% include t.html ja="脱出ゲーム・パズル・リズムゲーム・謎解きアドベンチャー、そして創作のためのソフトウェア" en="Escape rooms, puzzles, rhythm games, mystery adventures, and software for creators" %}</p>
+    <p class="sub">{% include t.html ja="脱出ゲーム・パズル・リズムゲーム・謎解きアドベンチャー、そして創作のためのソフトウェアを研究・開発しています。" en="Researching and building escape rooms, puzzles, rhythm games, mystery adventures, and software for creators." %}</p>
+    <dl class="readout">
+      <div><dt>PROJECTS</dt><dd>{{ games.size | plus: site.software.size }}</dd></div>
+      <div><dt>GAMES</dt><dd>{{ games.size }}</dd></div>
+      <div><dt>TOOLS</dt><dd>{{ site.software.size }}</dd></div>
+      <div><dt>SINCE</dt><dd>{{ games.first.release | slice: 0, 4 }}</dd></div>
+    </dl>
   </div>
+  <div class="hud sky-panel">
+    <p class="hud-label"><span>OBSERVATION LOG</span><span class="ja">観測記録：これまでの作品</span><span class="en">Every release so far</span></p>
   <svg class="sky" viewBox="0 0 960 200" role="img" aria-label="{{ n }} games">
     <defs>
       <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -35,16 +43,19 @@ layout: default
     </a>
     {%- endfor -%}
   </svg>
+  </div>
 </section>
 
 <section class="band" id="games">
-  <h2>{% include t.html ja="ゲーム" en="Games" %}</h2>
+  {% include sec.html num="01" code="ARCHIVE / GAMES" ja="ゲーム" en="Games" %}
   <ul class="grid">
   {%- for g in newest -%}
     <li class="card" style="--c:{{ g.color }}">
       <a href="{{ root }}games/{{ g.url | split: '/' | last }}">
         {% include cover.html game=g %}
         <div class="card-body">
+          {%- capture _no -%}00{{ forloop.rindex }}{%- endcapture -%}
+          <p class="code">EXP-{{ _no | slice: -3, 3 }}<span>{{ g.release | slice: 0, 7 | replace: "-", "." }}</span></p>
           <p class="meta">{% include t.html ja=g.release_label en=g.release_label_en %} · {% include t.html ja=g.genre en=g.genre_en %}</p>
           <h3>{% include title.html ja=g.title en=g.title_en %}</h3>
           <p class="catch">{% include t.html ja=g.catch en=g.catch_en %}</p>
@@ -58,13 +69,15 @@ layout: default
 {%- assign soft = site.software | sort: "release" | reverse -%}
 {%- if soft.size > 0 -%}
 <section class="band" id="software">
-  <h2>{% include t.html ja="ソフトウェア" en="Software" %}</h2>
+  {% include sec.html num="02" code="INSTRUMENTS / SOFTWARE" ja="ソフトウェア" en="Software" %}
   <ul class="grid wide">
   {%- for g in soft -%}
     <li class="card" style="--c:{{ g.color }}">
       <a href="{{ root }}software/{{ g.url | split: '/' | last }}">
         {% include cover.html game=g %}
         <div class="card-body">
+          {%- capture _no -%}00{{ forloop.rindex }}{%- endcapture -%}
+          <p class="code">TOOL-{{ _no | slice: -3, 3 }}<span>{{ g.release | slice: 0, 7 | replace: "-", "." }}</span></p>
           <p class="meta">{% include t.html ja=g.release_label en=g.release_label_en %} · {% include t.html ja=g.genre en=g.genre_en %}</p>
           <h3>{% include title.html ja=g.title en=g.title_en %}</h3>
           <p class="catch">{% include t.html ja=g.catch en=g.catch_en %}</p>
@@ -78,7 +91,7 @@ layout: default
 {%- endif -%}
 
 <section class="band about" id="about">
-  <h2>{% include t.html ja="プロフィール" en="About" %}</h2>
+  {% include sec.html num="03" code="PERSONNEL / ABOUT" ja="プロフィール" en="About" %}
   {% if site.author.name %}<p class="author">{{ site.author.name }}{% if site.author.kana %}<span class="ja">（{{ site.author.kana }}）</span>{% endif %}</p>{% endif %}
   <p>{% include t.html ja=site.profile.ja en=site.profile.en %}</p>
   <p class="sns">{%- for l in site.links -%}<a class="btn" href="{{ l.url }}" target="_blank" rel="noopener">{% include t.html ja=l.label en=l.label_en %}</a>{%- endfor -%}</p>

@@ -1,0 +1,7 @@
+{%- comment -%}研究所風の見出し。num（番号）・code（英字の分類）・ja・en を受け取る{%- endcomment -%}
+<div class="sec-head">
+  <span class="sec-num">{{ include.num }}</span>
+  <span class="sec-code">{{ include.code }}</span>
+  <h2>{% include t.html ja=include.ja en=include.en %}</h2>
+  <span class="sec-line" aria-hidden="true"></span>
+</div>

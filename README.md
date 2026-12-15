@@ -1,4 +1,4 @@
-# Senti Lumen（SENTIMENTUM 作品サイト）
+# SENTIMENTUM LAB（SENTIMENTUM 作品サイト）
 
 GitHub Pages でそのまま公開できる静的サイトです（GitHub が自動で Jekyll をビルドします。手元にツールを入れる必要はありません）。
 
