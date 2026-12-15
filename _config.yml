@@ -1,6 +1,10 @@
 # ===== サイト全体の設定 =====
-title: Senti Lumen
-title_kana: センティ・ルーメン
+title: SENTIMENTUM LAB
+title_kana: センチメンタム・ラボ
+# タイトル上の一行（研究所の名前の説明）
+tagline:
+  ja: 感情と光の研究所
+  en: A laboratory of emotion and light
 
 # 作者名
 author:

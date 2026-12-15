@@ -11,6 +11,7 @@ layout: default
   <section class="game-hero">
     {% include cover.html game=page big=true alt=page.title %}
     <div class="game-head">
+      <p class="code">{% if kind == "software" %}TOOL{% else %}EXP{% endif %} FILE<span>{{ page.url | split: "/" | last | remove: ".html" | upcase }}</span></p>
       <p class="meta">{% include t.html ja=page.genre en=page.genre_en %}</p>
       <h1>{% include title.html ja=page.title en=page.title_en %}</h1>
       <p class="catch">{% include t.html ja=page.catch en=page.catch_en %}</p>
