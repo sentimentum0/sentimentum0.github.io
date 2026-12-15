@@ -132,7 +132,7 @@ Settings → Pages →「Custom domain」にドメインを入力し、ドメイ
 
 1. https://waline.js.org/jp/guide/deploy/vercel.html の手順で、Vercel に Waline を置き、Neon のデータベースを作ってテーブルを作成する（SQL を貼って Run）。
 2. Vercel のプロジェクトの **Settings → Environment Variables** に次を追加して、**Redeploy** する。
-   - `SITE_NAME` = `Senti Lumen`
+   - `SITE_NAME` = `SENTIMENTUM LAB`
    - `SITE_URL` = `https://sentimentum0.github.io`
    - `SECURE_DOMAINS` = `sentimentum0.github.io`（ほかのサイトから使われないようにする）
    - `COMMENT_AUDIT` = `true`（承認したコメントだけを表示する。不要なら入れない）
