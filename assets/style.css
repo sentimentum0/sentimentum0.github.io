@@ -212,6 +212,7 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0}
 .shots:empty{display:none}
 .shots.cols2{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
 .shots.cols2 img:first-child{grid-column:1/-1}
+.shots.cols2 img.ja+img.en{grid-column:1/-1}  /* 英語表示：英語画像の1枚目も横幅いっぱい */
 .comments{padding-top:0}
 .comments .note{color:var(--mute);margin:-12px 0 20px;font-size:14px}
 .pager{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;border-top:1px solid var(--line);font-size:15px}
