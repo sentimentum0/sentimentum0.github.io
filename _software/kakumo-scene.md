@@ -53,6 +53,18 @@ screenshots:
   - assets/images/kakumo-scene/sample_08.jpg
   - assets/images/kakumo-scene/sample_09.jpg
   - assets/images/kakumo-scene/sample_10.jpg
+screenshots_en:
+  - assets/images/kakumo-scene/ui_en.jpg
+  - assets/images/kakumo-scene/sample_01_en.jpg
+  - assets/images/kakumo-scene/sample_02_en.jpg
+  - assets/images/kakumo-scene/sample_03_en.jpg
+  - assets/images/kakumo-scene/sample_04_en.jpg
+  - assets/images/kakumo-scene/sample_05_en.jpg
+  - assets/images/kakumo-scene/sample_06_en.jpg
+  - assets/images/kakumo-scene/sample_07_en.jpg
+  - assets/images/kakumo-scene/sample_08_en.jpg
+  - assets/images/kakumo-scene/sample_09_en.jpg
+  - assets/images/kakumo-scene/sample_10_en.jpg
 body_en: |
   ## Just pick, and the stage is drawn
   KAKUMO Scene generates background images for games, videos, streams and story illustrations, entirely on your own PC.
