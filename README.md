@@ -40,6 +40,7 @@ index.html           トップページ（作品一覧）
 | `short` | カードと星図に出す短い名前 |
 | `release` | 並び替え用の日付 `"YYYY-MM-DD"` |
 | `release_label` / `_en` | 表示用のリリース日（「2026年12月 発売予定」など自由に） |
+| `year_label` | 星図に出す年を変えたいときだけ書く（例：リニューアル作の `2026(2014)`）。省略すると `release` の年 |
 | `genre` / `genre_en` | ジャンル |
 | `platform` / `playtime` / `languages`（各 `_en` も） | 省略すると表示されません |
 | `color` | 作品のテーマ色（カード・ボタン・見出しに使われます） |
