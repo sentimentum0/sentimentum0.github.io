@@ -16,7 +16,7 @@ layout: default
     <h1 class="logo" aria-label="{{ site.title }}"><span class="w1">{{ _tw | first }}</span>{% if _tw.size > 1 %}<span class="w2">{{ _tw | last }}</span>{% endif %}</h1>
     {% if site.title_kana %}<p class="kana">{{ site.title_kana }}</p>{% endif %}
     <p class="lead">{% include t.html ja="心が動く物語と、ひらめきの謎を。" en="Stories that move you, puzzles that spark." %}</p>
-    <p class="sub">{% include t.html ja="脱出ゲーム・パズル・リズムゲーム・謎解きアドベンチャー、そして創作のためのソフトウェアを研究・開発しています。" en="Researching and building escape rooms, puzzles, rhythm games, mystery adventures, and software for creators." %}</p>
+    <p class="sub">{% include t.html ja="脱出ゲーム・パズル・リズムゲーム・謎解きアドベンチャー・アクション、そして創作のためのソフトウェアを研究・開発しています。" en="Researching and building escape rooms, puzzles, rhythm games, mystery adventures, action games, and software for creators." %}</p>
     <dl class="readout">
       <div><dt>PROJECTS</dt><dd>{{ games.size | plus: site.software.size }}</dd></div>
       <div><dt>GAMES</dt><dd>{{ games.size }}</dd></div>
@@ -39,7 +39,7 @@ layout: default
       <circle cx="{{ x }}" cy="{{ y }}" r="9" fill="{{ g.color }}"/>
       <circle cx="{{ x }}" cy="{{ y }}" r="3.5" fill="#fff"/>
       <text x="{{ x }}" y="{% if y > 100 %}{{ y | minus: 24 }}{% else %}{{ y | plus: 34 }}{% endif %}" text-anchor="middle">{{ g.short }}</text>
-      <text class="yr" x="{{ x }}" y="{% if y > 100 %}{{ y | minus: 42 }}{% else %}{{ y | plus: 50 }}{% endif %}" text-anchor="middle">{{ g.release | slice: 0, 4 }}</text>
+      <text class="yr" x="{{ x }}" y="{% if y > 100 %}{{ y | minus: 42 }}{% else %}{{ y | plus: 50 }}{% endif %}" text-anchor="middle">{% if g.year_label %}{{ g.year_label }}{% else %}{{ g.release | slice: 0, 4 }}{% endif %}</text>
     </a>
     {%- endfor -%}
   </svg>
