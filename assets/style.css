@@ -166,6 +166,7 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0}
 .card h3{font-size:19px;line-height:1.4;margin:4px 0 6px}
 .catch{margin:0;color:#c9d6ec}
 .about p{max-width:42em;margin:0}
+.about .author{margin:0 0 10px;font:700 22px/1.4 var(--disp);letter-spacing:.08em;color:#fff}
 .about .sns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .about{position:relative}
 /* ソフトウェア：横長の大きいカード（画像＋説明を横並び） */

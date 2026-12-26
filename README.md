@@ -111,7 +111,7 @@ index.html           トップページ（作品一覧）
 - **KAKUMO Scene の体験版を公開したら**：`_software/kakumo-scene.md` の `tags` の「体験版は近日公開」を「体験版あり」（en: Free trial）に戻し、「ご購入の前に」の体験版の文（日本語・英語）を書き換え、`links` に体験版のボタン（label・label_en・url）を追加する。
 - **ゲームを追加**：リポジトリで `_games` フォルダを開く →「Add file」→「Create new file」→ ファイル名に `新しい作品名.md`（半角英数字とハイフン）を入れ、既存の作品ファイルの中身をコピーして書き換え →「Commit changes」。
 - **文章を直す**：直したいファイルを開き、右上の鉛筆アイコン（Edit）で編集 →「Commit changes」。
-- **サイト名・作者名・自己紹介**：`_config.yml` の `title`・`title_kana`・`author`・`profile` を編集。
+- **サイト名・作者名・自己紹介**：`_config.yml` の `title`・`title_kana`・`author`（`name` と、ローマ字の `name_en`）・`profile` を編集。作者名はプロフィールの先頭に「心緒（Shinsho）」の形で出ます。
 - 保存のたびに自動で再公開されます（数分かかります）。
 
 ### うまくいかないとき

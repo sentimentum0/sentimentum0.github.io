@@ -92,7 +92,17 @@ layout: default
 
 <section class="band about" id="about">
   {% include sec.html num="03" code="PERSONNEL / ABOUT" ja="プロフィール" en="About" %}
-  {% if site.author.name %}<p class="author">{{ site.author.name }}{% if site.author.kana %}<span class="ja">（{{ site.author.kana }}）</span>{% endif %}</p>{% endif %}
+  {% if site.author.name -%}
+  <p class="author">
+    {%- if site.author.name_en -%}
+      {%- capture author_ja -%}{{ site.author.name }}（{{ site.author.name_en }}）{%- endcapture -%}
+      {%- capture author_en -%}{{ site.author.name_en }} ({{ site.author.name }}){%- endcapture -%}
+      {%- include t.html ja=author_ja en=author_en -%}
+    {%- else -%}
+      {{ site.author.name }}{% if site.author.kana %}<span class="ja">（{{ site.author.kana }}）</span>{% endif %}
+    {%- endif -%}
+  </p>
+  {%- endif %}
   <p>{% include t.html ja=site.profile.ja en=site.profile.en %}</p>
   <p class="sns">{%- for l in site.links -%}<a class="btn" href="{{ l.url }}" target="_blank" rel="noopener">{% include t.html ja=l.label en=l.label_en %}</a>{%- endfor -%}</p>
 </section>
