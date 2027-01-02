@@ -3,9 +3,9 @@ layout: game
 title: らしん探偵録 CASE 01：最後のページ
 title_en: "Rashin Detective Chronicles CASE01: The Final Page"
 short: らしん探偵録
-release: "2026-12"
-release_label: 2026年12月 発売予定
-release_label_en: Coming December 2026
+release: "2026-12-12"
+release_label: 2026年12月12日
+release_label_en: Dec 12, 2026
 genre: 探索型謎解きアドベンチャー
 genre_en: Exploration puzzle adventure
 platform: Steam（Windows）／体験版：unityroom
@@ -22,8 +22,8 @@ screenshots_en:
 catch: 家主が消えた邸宅には、数えきれないほどのパズルが残されていた。
 catch_en: The owner has vanished, leaving behind a mansion filled with countless puzzles.
 links:
-  - label: Steam でウィッシュリストに追加
-    label_en: Wishlist on Steam
+  - label: Steam で購入
+    label_en: Buy on Steam
     url: https://store.steampowered.com/app/4522880/
   - label: 体験版を遊ぶ（unityroom）
     label_en: Play the demo (unityroom)
